@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoanSight: frontend mockup</title>
+<style>
+:root{--page:#cfe9df;--panel:#fff8e6;--ink:#14213d;--coral:#ff6b4a;--amber:#ffb238;--green:#8fd3b0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",Arial,sans-serif;padding:24px 16px 48px}
+main,header,.notice{max-width:860px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h1{font-size:1.5rem}
+h2{font-size:1.25rem;margin-bottom:14px}
+h3{font-size:1rem;margin:18px 0 8px}
+.notice{margin-top:16px;border:3px dashed var(--ink);border-radius:12px;padding:10px 14px;font-size:.9rem}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--panel);border:3px solid var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+button[aria-selected="true"]{background:var(--ink);color:var(--panel)}
+button.go{background:var(--coral);margin-top:18px}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+section{background:var(--panel);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:22px;margin-top:20px}
+section[hidden]{display:none}
+.notes{border:2px solid var(--ink);border-radius:12px;padding:12px;background:#fff}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+dl div{border:2px solid var(--ink);border-radius:10px;padding:8px 10px;background:#fff}
+dt{font-size:.75rem;font-weight:700}
+.plate{display:inline-flex;border:3px solid var(--ink);border-radius:999px;overflow:hidden;font-weight:800}
+.plate span{padding:8px 22px}
+.plate .on{background:var(--amber)}
+ul{padding-left:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>LoanSight</h1>
+  <nav role="tablist" aria-label="Screens">
+    <button role="tab" aria-selected="true" data-go="application">1. Application</button>
+    <button role="tab" aria-selected="false" data-go="decision">2. Decision</button>
+    <button role="tab" aria-selected="false" data-go="memo">3. Credit memo</button>
+  </nav>
+</header>
+<p class="notice"><b>Frontend mockup.</b> Everything shown is fixed sample data about a made-up business. No AI, backend or database is connected.</p>
+
+<main>
+  <section id="application">
+    <h2>Loan application</h2>
+    <h3>Officer's notes</h3>
+    <p class="notes">Karim runs a tailoring shop in Rangpur town. It opened a year and a half ago and has 4 staff. Monthly sales are about Tk 1.2 lakh. He wants Tk 3 lakh over 2 years to buy sewing machines. He has no security. This is his first loan.</p>
+    <h3>Loan card</h3>
+    <dl>
+      <div><dt>Business</dt><dd>Karim's tailoring shop</dd></div>
+      <div><dt>Type</dt><dd>Service</dd></div>
+      <div><dt>Location</dt><dd>Rangpur town</dd></div>
+      <div><dt>Staff</dt><dd>4</dd></div>
+      <div><dt>Years running</dt><dd>1.5</dd></div>
+      <div><dt>Loan amount</dt><dd>Tk 3,00,000</dd></div>
+      <div><dt>Term</dt><dd>24 months</dd></div>
+      <div><dt>Loan pays for</dt><dd>Sewing machines</dd></div>
+      <div><dt>Security</dt><dd>None</dd></div>
+      <div><dt>Monthly sales</dt><dd>Tk 1,20,000</dd></div>
+      <div><dt>Earlier loans</dt><dd>First loan</dd></div>
+    </dl>
+    <button class="go" data-go="decision">See sample decision</button>
+  </section>
+
+  <section id="decision" hidden>
+    <h2>Decision (sample)</h2>
+    <p class="plate" aria-label="Sample risk rating: Medium"><span>Low</span><span class="on">Medium</span><span>High</span></p>
+    <h3>Approve with conditions</h3>
+    <div class="cols">
+      <div><h3>Strengths</h3><ul><li>The 2-year term suits a loan for machines.</li><li>The business already has regular sales.</li></ul></div>
+      <div><h3>Concerns</h3><ul><li>The instalment is about Tk 14,122 a month, 12% of sales (assuming 12% yearly interest).</li><li>The business is less than 2 years old.</li><li>No security is offered.</li></ul></div>
+    </div>
+    <h3>Conditions</h3>
+    <ul><li>Confirm from statements that profit covers the instalment.</li><li>Ask for a guarantor.</li></ul>
+    <h3>Before approval</h3>
+    <ul><li>Check 6 to 12 months of bank and mobile money statements.</li><li>Check the CIB report.</li><li>Confirm the trade licence and national ID.</li></ul>
+    <button class="go" data-go="memo">See sample memo</button>
+  </section>
+
+  <section id="memo" hidden>
+    <h2>Credit memo (sample)</h2>
+    <h3>Summary</h3>
+    <p>Karim's tailoring shop in Rangpur town asks for Tk 3,00,000 over 24 months to buy sewing machines. The shop has 4 staff and has run for a year and a half. No security is offered.</p>
+    <h3>Assessment</h3>
+    <p>The purpose is clear and the term suits it. The main worry is that the instalment takes a noticeable share of sales while the business is still young and the loan is unsecured. A guarantor and verified statements would make the case stronger.</p>
+    <h3>Risk rating and recommendation</h3>
+    <p>Medium. Approve with conditions. The loan committee makes the final decision.</p>
+    <button class="go" data-go="application">Back to the application</button>
+  </section>
+</main>
+
+<script>
+// Screen switching only: nothing is calculated or sent anywhere.
+document.querySelectorAll("[data-go]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    var target = button.dataset.go;
+    document.querySelectorAll("main section").forEach(function (s) { s.hidden = s.id !== target; });
+    document.querySelectorAll("[role=tab]").forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.go === target)); });
+    window.scrollTo(0, 0);
+  });
+});
+</script>
+</body>
+</html>
