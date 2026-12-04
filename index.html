@@ -30,6 +30,14 @@ dt{font-size:.75rem;font-weight:700}
 .plate .on{background:var(--amber)}
 ul{padding-left:20px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+dd[contenteditable]{border-radius:6px;padding:1px 4px;margin:0 -4px;cursor:text}
+dd[contenteditable]:hover{background:#fff1c9}
+dd[contenteditable]:focus{outline:2px solid var(--coral);background:#fff}
+dl div.empty{border-style:dashed;background:var(--panel)}
+dl div.empty dd:empty::before{content:"Empty: ask the applicant";opacity:.6;font-style:italic}
+.hint{font-size:.85rem;margin:-2px 0 10px}
+.src{display:inline-block;font-size:.7rem;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:1px}
+.src.rule{background:var(--green)}.src.model{background:var(--amber)}
 </style>
 </head>
 <body>
@@ -41,7 +49,7 @@ ul{padding-left:20px}
     <button role="tab" aria-selected="false" data-go="memo">3. Credit memo</button>
   </nav>
 </header>
-<p class="notice"><b>Frontend mockup.</b> Everything shown is fixed sample data about a made-up business. No AI, backend or database is connected.</p>
+<p class="notice"><b>Frontend mockup.</b> Everything shown is sample data about a made-up business, and edits are not saved. No AI, backend or database is connected.</p>
 
 <main>
   <section id="application">
@@ -49,18 +57,20 @@ ul{padding-left:20px}
     <h3>Officer's notes</h3>
     <p class="notes">Karim runs a tailoring shop in Rangpur town. It opened a year and a half ago and has 4 staff. Monthly sales are about Tk 1.2 lakh. He wants Tk 3 lakh over 2 years to buy sewing machines. He has no security. This is his first loan.</p>
     <h3>Loan card</h3>
+    <p class="hint">Click any value to correct it. Missing details stay empty; they are never guessed.</p>
     <dl>
-      <div><dt>Business</dt><dd>Karim's tailoring shop</dd></div>
-      <div><dt>Type</dt><dd>Service</dd></div>
-      <div><dt>Location</dt><dd>Rangpur town</dd></div>
-      <div><dt>Staff</dt><dd>4</dd></div>
-      <div><dt>Years running</dt><dd>1.5</dd></div>
-      <div><dt>Loan amount</dt><dd>Tk 3,00,000</dd></div>
-      <div><dt>Term</dt><dd>24 months</dd></div>
-      <div><dt>Loan pays for</dt><dd>Sewing machines</dd></div>
-      <div><dt>Security</dt><dd>None</dd></div>
-      <div><dt>Monthly sales</dt><dd>Tk 1,20,000</dd></div>
-      <div><dt>Earlier loans</dt><dd>First loan</dd></div>
+      <div><dt>Business</dt><dd contenteditable="true" spellcheck="false">Karim's tailoring shop</dd></div>
+      <div><dt>Type</dt><dd contenteditable="true" spellcheck="false">Service</dd></div>
+      <div><dt>Location</dt><dd contenteditable="true" spellcheck="false">Rangpur town</dd></div>
+      <div><dt>Staff</dt><dd contenteditable="true" spellcheck="false">4</dd></div>
+      <div><dt>Years running</dt><dd contenteditable="true" spellcheck="false">1.5</dd></div>
+      <div><dt>Loan amount</dt><dd contenteditable="true" spellcheck="false">Tk 3,00,000</dd></div>
+      <div><dt>Term</dt><dd contenteditable="true" spellcheck="false">24 months</dd></div>
+      <div><dt>Loan pays for</dt><dd contenteditable="true" spellcheck="false">Sewing machines</dd></div>
+      <div><dt>Security</dt><dd contenteditable="true" spellcheck="false">None</dd></div>
+      <div><dt>Monthly sales</dt><dd contenteditable="true" spellcheck="false">Tk 1,20,000</dd></div>
+      <div><dt>Earlier loans</dt><dd contenteditable="true" spellcheck="false">First loan</dd></div>
+      <div class="empty"><dt>Monthly profit</dt><dd contenteditable="true" spellcheck="false"></dd></div>
     </dl>
     <button class="go" data-go="decision">See sample decision</button>
   </section>
@@ -69,9 +79,10 @@ ul{padding-left:20px}
     <h2>Decision (sample)</h2>
     <p class="plate" aria-label="Sample risk rating: Medium"><span>Low</span><span class="on">Medium</span><span>High</span></p>
     <h3>Approve with conditions</h3>
+    <p class="hint">Each reason shows its source: a written lending rule or the risk model.</p>
     <div class="cols">
-      <div><h3>Strengths</h3><ul><li>The 2-year term suits a loan for machines.</li><li>The business already has regular sales.</li></ul></div>
-      <div><h3>Concerns</h3><ul><li>The instalment is about Tk 14,122 a month, 12% of sales (assuming 12% yearly interest).</li><li>The business is less than 2 years old.</li><li>No security is offered.</li></ul></div>
+      <div><h3>Strengths</h3><ul><li>The 2-year term suits a loan for machines.<span class="src rule">Rule</span></li><li>The business already has regular sales.<span class="src model">Model</span></li></ul></div>
+      <div><h3>Concerns</h3><ul><li>The instalment is about Tk 14,122 a month, 12% of sales (assuming 12% yearly interest).<span class="src rule">Rule</span></li><li>The business is less than 2 years old.<span class="src model">Model</span></li><li>No security is offered.<span class="src rule">Rule</span></li></ul></div>
     </div>
     <h3>Conditions</h3>
     <ul><li>Confirm from statements that profit covers the instalment.</li><li>Ask for a guarantor.</li></ul>
@@ -93,7 +104,7 @@ ul{padding-left:20px}
 </main>
 
 <script>
-// Screen switching only: nothing is calculated or sent anywhere.
+// Screen switching and editable sample fields only: nothing is calculated, saved or sent anywhere.
 document.querySelectorAll("[data-go]").forEach(function (button) {
   button.addEventListener("click", function () {
     var target = button.dataset.go;
